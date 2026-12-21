@@ -1,0 +1,14 @@
+{
+    "$schema": "https://context7.com/schema/context7.json",
+    "projectTitle": "http-server",
+    "description": "An in-process HTTP/1.1 server for Pest and PHPUnit browser tests, built for coding agents: the page sees the test's RefreshDatabase transaction, actingAs() user and fakes.",
+    "folders": [],
+    "excludeFolders": [".github", "demo", "docker", "tests", "vendor", "works-with"],
+    "excludeFiles": ["CHANGELOG.md"],
+    "rules": [
+        "Install it with composer require --dev sorge-it/http-server; it needs PHP 8.4 or a later 8.x and no other package.",
+        "The handler is a callable that turns a SorgeIt\\HttpServer\\Request into a SorgeIt\\HttpServer\\Response: new Server(static fn (Request $request): Response => new Response(200, ['Content-Type' => 'text/plain'], 'Hello')).",
+        "Call $server->tick() while you wait for the browser, and never block the process while the page loads: a blocking client such as file_get_contents($server->url()), Guzzle or a WebDriver client hangs the test, because the server answers only inside tick().",
+        "Pass onError: static fn (Throwable $e): never => throw $e, so a handler exception fails the test, and call close() in finally or afterEach."
+    ]
+}
